@@ -1,19 +1,26 @@
 import 'package:flutter/material.dart';
 
-import 'home_page.dart';
-
+import 'app_life_cycle_handler.dart';
+import 'common/services/app_state_manager.dart';
+import 'common/wrapper/auth_wrapper.dart';
 
 class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+  final AppStateManager appStateManager = AppStateManager();
+
+  MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      title: 'PIN Protected App',
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+        primarySwatch: Colors.blue,
         useMaterial3: true,
       ),
-      home: const MyHomePage(),
+      home: AppLifecycleHandler(
+        appStateManager: appStateManager,
+        child: AuthWrapper(appStateManager: appStateManager),
+      ),
     );
   }
 }
